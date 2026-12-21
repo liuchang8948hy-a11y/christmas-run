@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>圣诞大冒险 V5.0</title><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#071725;color:#fff;font:15px system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>圣诞大冒险 V5.3</title><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#071725;color:#fff;font:15px system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 :root{color-scheme:dark}
 main{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--button:clamp(52px,17%,88px);position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:100vw;height:100vh;height:100dvh;overflow:hidden;isolation:isolate;background:#071725;touch-action:none}
 @media(orientation:portrait){main{width:100vh;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg);--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-left,0px)}}
@@ -35,17 +35,33 @@ nav{position:absolute;z-index:5;inset:0;pointer-events:none;display:flex;align-i
 #stats5{width:45%;max-width:340px}#stats5 div{display:flex;justify-content:space-between;padding:9px;border-bottom:1px solid #ffffff33;font-size:14px}#stats5 b,#download5{color:#ffe092}
 #stats5:not([hidden])~div a{display:none}#download5{display:block;margin:12px}
 #poster5,#share{background:#157361}#record{display:block;color:#ffdc8e}.menu-actions{flex-wrap:wrap}
+#closet,#wear{background:#147764}
+#ward{position:absolute;z-index:40;inset:0;background:radial-gradient(ellipse at top,#235468,#081b35 82%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:min(3vmin,18px);font-size:clamp(15px,5vmin,25px)}
+#rack{display:grid;grid-template-columns:repeat(5,1fr);width:min(91%,820px,210vmin);gap:1.8vmin}
+#rack button{min-width:0;padding:1.8vmin 0;background:linear-gradient(#346379,#102d47);font-size:clamp(11px,3.7vmin,16px);border:2px solid #ffffff33;position:relative}
+#rack canvas{display:block;width:100%;height:min(39vmin,180px);object-fit:contain;margin-bottom:1vmin}
+#rack button[aria-pressed=true]{background:linear-gradient(#297f7c,#125550);color:#ffe395;border-color:#ffda80}
+#rack button[aria-pressed=true]:after{content:'✓';position:absolute;right:4px;top:4px;background:#ffde91;color:#06364a;border-radius:50%;width:1.5em;line-height:1.5}
+#ward>div:last-child button{font-size:clamp(13px,4vmin,17px)}
+#ward{gap:min(2.2vmin,14px);padding:1vmin 0}
+#rack canvas{height:min(31vmin,170px)}
+#rack button{padding:1vmin 0}
+.pick{display:flex;align-items:center;gap:1.6vmin}
+.pick b{color:#b0d7e2;font-size:clamp(11px,3.5vmin,16px)}
+.pick button,#ward>div:last-child button{font-size:clamp(12px,3.8vmin,17px);padding:2vmin 3vmin;border-radius:3vmin}
+.pick button[aria-pressed=true]{color:#16354a;background:#ffdc8b}
+#edit{z-index:55}#ward{gap:min(1.7vmin,11px)}#ward #avatarLabel{font-size:clamp(11px,3.5vmin,16px);padding:1vmin 2vmin}#ward #av{width:6vmin;height:6vmin}#stageName{font-size:clamp(13px,4.5vmin,22px);color:#ffde91}#rack canvas{height:min(28vmin,170px)}#cover[aria-hidden=true]{visibility:hidden}
 </style></head><body><main id="game"><section><canvas id="c" width="960" height="540"></canvas><div class="hud"><b id="lv"></b><b id="life"></b><b id="gold"></b><b id="time"></b><button id="sound" aria-label="音乐">♫</button><button id="pause" aria-label="暂停">Ⅱ</button></div></section>
 <progress id="bar" max="1" value="0" aria-label="关卡进度"></progress>
 <nav id="controls" hidden><button id="up" aria-label="跳跃">↑ 跳跃</button><div class="direction"><button id="l" aria-label="向左">◀</button><button id="r" aria-label="向右">▶</button></div></nav>
-<div id="cover"><div class="menu"><strong id="title">圣诞大冒险</strong><div id="msg">日出云海 → 白川乡雪村 → 极光雪岭 → 珊瑚海域<br>从下方顶开礼物盒，100 枚金币换一条生命</div><button id="go">▶ 开始冒险</button> <button id="continue" hidden>继续上次闯关</button><div class="menu-actions"><label id="avatarLabel"><canvas id="av" width="160" height="160"></canvas> 定制角色<input id="file" type="file" accept="image/*" hidden></label><select id="scene" aria-label="单关试玩"><option value="-1">单关试玩</option><option value="2">日出云海</option><option value="0">白川乡雪村</option><option value="1">极光雪岭</option><option value="3">珊瑚海域</option></select><button id="back" hidden>返回闯关</button><button id="full" aria-label="全屏">⛶ 全屏</button><button id="best5">最佳成绩</button><button id="poster5" hidden>通关海报</button><button id="share" hidden>分享挑战链接</button></div><small id="tip"></small><small id="record"></small><small id="status"></small><div id="hint">左手跳跃 · 右手移动 · 头像仅保存在本机</div></div></div>
-<div id="edit" role="dialog" aria-modal="true" hidden><div class="edit-card"><canvas id="crop" width="220" height="220"></canvas><div><b>定制冒险家</b><p>拖动照片并调整缩放</p><input id="zoom" type="range" min="1" max="4" step=".01" value="1"><p><button id="cancel">取消</button> <button id="save">使用头像</button></p></div></div></div><div id="panel5" hidden><img id="photo5" alt="圣诞大冒险通关海报" hidden><div id="stats5" hidden></div><div><strong id="panelTitle"></strong><p id="help5"></p><a id="download5" download="ChristmasRun.png">保存图片</a><button id="close5">返回</button></div></div></main><script>
+<div id="cover"><div class="menu"><strong id="title">圣诞大冒险</strong><div id="msg">每关出发前可选角色、服装和装备<br>从下方顶开礼物盒，100 枚金币换一条生命</div><button id="go">▶ 开始冒险</button> <button id="continue" hidden>继续上次闯关</button><div class="menu-actions"><select id="scene" aria-label="单关试玩"><option value="-1">单关试玩</option><option value="2">日出云海</option><option value="0">白川乡雪村</option><option value="1">极光雪岭</option><option value="3">珊瑚海域</option></select><button id="back" hidden>返回闯关</button><button id="full" aria-label="全屏">⛶ 全屏</button><button id="best5">最佳成绩</button><button id="poster5" hidden>通关海报</button><button id="share" hidden>分享挑战链接</button></div><small id="tip"></small><small id="record"></small><small id="status"></small><div id="hint">左手跳跃 · 右手移动 · 头像仅保存在本机</div></div></div>
+<div id="edit" role="dialog" aria-modal="true" hidden><div class="edit-card"><canvas id="crop" width="220" height="220"></canvas><div><b>定制冒险家</b><p>拖动照片并调整缩放</p><input id="zoom" type="range" min="1" max="4" step=".01" value="1"><p><button id="cancel">取消</button> <button id="save">使用头像</button></p></div></div></div><div id="panel5" hidden><img id="photo5" alt="圣诞大冒险通关海报" hidden><div id="stats5" hidden></div><div><strong id="panelTitle"></strong><p id="help5"></p><a id="download5" download="ChristmasRun.png">保存图片</a><button id="close5">返回</button></div></div><div id="ward" hidden role="dialog" aria-label="角色换装"><div class="pick"><strong id="stageName"></strong><label id="avatarLabel"><canvas id="av" width="160" height="160"></canvas> 换头像<input id="file" type="file" accept="image/*" hidden></label></div><div class="pick" id="ages" aria-label="角色"><b>角色</b><button id="age0">婴儿</button><button id="age1">成年人</button><button id="age2">老人</button></div><div id="rack"><button id="suit0"><canvas id="look0" width="270" height="330"></canvas>圣诞老人装</button><button id="suit1"><canvas id="look1" width="270" height="330"></canvas>麋鹿装</button><button id="suit2"><canvas id="look2" width="270" height="330"></canvas>雪人装</button><button id="suit3"><canvas id="look3" width="270" height="330"></canvas>熊猫装</button><button id="suit4"><canvas id="look4" width="270" height="330"></canvas>宇航员装</button></div><div class="pick" id="rides" aria-label="装备"><b>装备</b><button id="gear0">无装备</button><button id="gear1">婴儿车</button><button id="gear2">轮滑鞋</button><button id="gear3">轮椅</button></div><div><button id="cancelWear">返回</button> <button id="wear"></button></div></div></main><script>
 const $=id=>document.getElementById(id);let g=$('c').getContext('2d'),a=$('av').getContext('2d'),cr=$('crop'),cc=cr.getContext('2d')
 let photo,drag,dx,dy,custom=false,viewW=960;
 const edit=$('edit'),screenCanvas=$('c'),game=$('game');
 Object.defineProperty(edit,'open',{get:()=>!edit.hidden});
 edit.showModal=()=>{edit.hidden=false};
-edit.close=()=>{edit.hidden=true;drag=null};
+edit.close=()=>{edit.hidden=true;drag=null;if(pending53)wardrobe()};
 function resizeGame(){
  const w=Math.max(1,game.clientWidth),h=Math.max(1,game.clientHeight);
  viewW=540*w/h;
@@ -58,7 +74,7 @@ function setStore(key,value){try{localStorage.setItem(key,value)}catch{}}
 function getStore(key){try{return localStorage.getItem(key)}catch{return null}}
 function removeStore(key){try{localStorage.removeItem(key)}catch{}}
 function crop(){let s=220*Math.max(1/photo.width,1/photo.height)*$('zoom').value,w=s*photo.width,h=s*photo.height;dx=Math.max(110-w/2,Math.min(w/2-110,dx));dy=Math.max(110-h/2,Math.min(h/2-110,dy));cc.drawImage(photo,110+dx-w/2,110+dy-h/2,w,h)}
-$('file').onchange=e=>{let f=e.target.files[0];if(!f)return;if(state=='run')pause();photo=new Image;let u=URL.createObjectURL(f);photo.onload=()=>{URL.revokeObjectURL(u);dx=dy=0;$('zoom').value=1;crop();$('edit').showModal()};photo.onerror=()=>alert('请使用 JPG 或 PNG');photo.src=u;e.target.value=''}
+$('file').onchange=e=>{let f=e.target.files[0];if(!f||!pending53||edit.open)return;let req=pending53;photo=new Image;let u=URL.createObjectURL(f);photo.onload=()=>{URL.revokeObjectURL(u);if(req!==pending53)return;dx=dy=0;$('zoom').value=1;crop();$('edit').showModal()};photo.onerror=()=>alert('请使用 JPG 或 PNG');photo.src=u;e.target.value=''}
 cr.onpointerdown=e=>{cr.setPointerCapture(e.pointerId);let [x,y]=localCropPoint(e);drag=[x-dx,y-dy]};cr.onpointermove=e=>{if(drag){let [x,y]=localCropPoint(e);dx=x-drag[0];dy=y-drag[1];crop()}};cr.onlostpointercapture=()=>drag=null;$('zoom').oninput=crop;$('cancel').onclick=()=>$('edit').close();$('save').onclick=()=>{a.drawImage(cr,0,0,160,160);custom=true;try{setStore('christmas.avatar.v4',$('av').toDataURL('image/png'))}catch{};$('edit').close()}
 let pics=['1682595796206-e904e1e7c07e','1675889335550-97b8f3658388','1540270776932-e72e7c2d11cd','1708649290066-5f617003b93f'].map(id=>{let i=new Image;i.referrerPolicy='no-referrer';i.src='https://images.unsplash.com/photo-'+id+'?w=1600&h=900&fit=crop&q=80';return i})
 let ac,mute=false,beat=0
@@ -150,9 +166,10 @@ C.push({x:X,y:Y})}}
 $('lv').textContent=(practice?'试玩':(times.length+1)+'/4')+' '+names[level];$('up').textContent=water?'↑ 游泳':'↑ 跳跃';$('tip').textContent=['雪兔会起跳，狐狸伏低后冲刺','蝙蝠俯冲，雪狼蓄力后跃扑','沿浮岛雪沿落脚，避开水晶','按住上浮，松开下潜，避开珊瑚'][level];$('back').hidden=!practice
 }
 function run(){state='run';$('cover').hidden=true;$('controls').hidden=false;audio();clearInput();prev=performance.now();acc=0;saveProgress()}
-function show(s,h,m,b,f){state=s;clearInput();$('cover').hidden=false;$('controls').hidden=true;$('title').textContent=h;$('msg').innerHTML=m;$('go').textContent=b;action=f;$('continue').hidden=true;$('share').textContent='分享挑战链接';$('poster5').hidden=$('share').hidden=!(s==='won'&&!practice&&times.length===4);if(s==='pause')saveProgress()}
+function show(s,h,m,b,f){state=s;clearInput();$('cover').hidden=false;$('controls').hidden=true;$('title').textContent=h;$('msg').innerHTML=m;$('go').textContent=b;action=f;$('continue').hidden=true;$('share').textContent='分享挑战链接';$('poster5').hidden=$('share').hidden=!(s==='won'&&!practice&&times.length===4);$('scene').hidden=s==='pause';$('back').hidden=!practice||s==='pause';if(s==='pause')saveProgress()}
 function retry(){init();run()}
-function start(){base5=0;seed=seed5||(Date.now()>>>0)||1;order=route;level=order[0];times=[];entry=[1,0];practice=false;retry()}
+function start(){choose53(route[0],false,newRun53)}
+function newRun53(){base5=0;seed=seed5||(Date.now()>>>0)||1;order=route;level=order[0];times=[];entry=[1,0];practice=false;retry()}
 action=start;$('go').onclick=()=>{audio();if(!enteredFullscreen){enteredFullscreen=true;tryLandscape()}action();$('go').blur()}
 function pause(){if(state=='run')show('pause','暂停冒险',fmt(elapsed),'继续',run);else if(state=='pause')run()}
 $('pause').onclick=()=>{pause();$('pause').blur()};
@@ -160,9 +177,9 @@ function suspendGame(){clearInput();if(state==='run')pause();saveProgress();if(a
 window.onblur=suspendGame;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)suspendGame();else{prev=performance.now();acc=0}});
 window.addEventListener('pagehide',suspendGame);
-$('scene').onchange=e=>{let n=+e.target.value;if(n<0)return;if(!practice)saved=state==='intro'?{level:route[0],entry:[1,0],base5:0,seed:seed5||seed,times:[],order}:state==='won'?(times.length===4?null:{level:order[times.length],entry:[lives,coins],base5:earned5,seed,times:[...times],order}):{level,entry,seed,times:[...times],order,base5};practice=true;seed=Date.now();level=n;times=[];entry=[1,0];e.target.value=-1;e.target.blur();retry()}
-$('back').onclick=()=>{if(!saved)return start();({level,entry,seed,times,order,base5=0}=saved);practice=false;retry()}
-window.onkeydown=e=>{if(!$('panel5').hidden){if(e.code==='Escape')$('panel5').hidden=true;return}if(edit.open){if(e.code==='Escape')edit.close();return}if(e.target?.tagName==='SELECT'||e.target?.tagName==='INPUT')return;let k=e.code;if(['Space','ArrowLeft','ArrowRight','ArrowUp'].includes(k))e.preventDefault();if(e.repeat)return;if(k=='KeyP'||k=='Escape')return pause();if(state!='run'){if(k=='Space'&&state!='party')action();return}keyboard.add(k);syncInput();if(['Space','ArrowUp','KeyW'].includes(k))buf=9}
+$('scene').onchange=e=>{let n=+e.target.value;e.target.value=-1;e.target.blur();if(n<0)return;choose53(n,true,()=>{if(!practice)saved=state==='intro'?{level:route[0],entry:[1,0],base5:0,seed:seed5||seed,times:[],order}:state==='won'?(times.length===4?null:{level:order[times.length],entry:[lives,coins],base5:earned5,seed,times:[...times],order}):{level,entry,seed,times:[...times],order,base5};practice=true;seed=Date.now();level=n;times=[];entry=[1,0];retry()})}
+$('back').onclick=()=>{if(!saved)return start();choose53(saved.level,false,()=>{({level,entry,seed,times,order,base5=0}=saved);practice=false;retry()})}
+window.onkeydown=e=>{if(pending53){if(e.code==='Escape'){if(edit.open)edit.close();else cancel53()}return}if(!$('panel5').hidden){if(e.code==='Escape')$('panel5').hidden=true;return}if(edit.open){if(e.code==='Escape')edit.close();return}if(e.target?.tagName==='SELECT'||e.target?.tagName==='INPUT')return;let k=e.code;if(['Space','ArrowLeft','ArrowRight','ArrowUp'].includes(k))e.preventDefault();if(e.repeat)return;if(k=='KeyP'||k=='Escape')return pause();if(state!='run'){if(k=='Space'&&state!='party')action();return}keyboard.add(k);syncInput();if(['Space','ArrowUp','KeyW'].includes(k))buf=9}
 const touch=new Map(),keyboard=new Set(),bindings=[['l','ArrowLeft'],['r','ArrowRight'],['up','Space']];
 function syncInput(){keys={};for(let k of keyboard)keys[k]=1;for(let k of touch.values())keys[k]=1;for(let [id,k] of bindings)$(id).classList.toggle('pressed',!!keys[k])}
 function clearInput(){touch.clear();keyboard.clear();buf=0;syncInput()}
@@ -188,7 +205,7 @@ function saveProgress(){
  if(!goal5)setStore('christmas.progress.v4',JSON.stringify(data))
 }
 function savedProgress(){try{let s=JSON.parse(getStore('christmas.progress.v4'));if(s&&!s.order&&[2,3].includes(s.third))s.order=[0,1,s.third,5-s.third];if(s&&Number.isInteger(s.level)&&s.level>=0&&s.level<=3&&Array.isArray(s.order)&&s.order.length===4&&[0,1,2,3].every(i=>s.order.includes(i))&&s.order[s.times.length]===s.level&&Array.isArray(s.entry)&&s.entry[0]>=1&&s.entry[1]>=0&&s.entry[1]<100&&Array.isArray(s.times)&&Number.isFinite(s.seed))return {...s,order:route,level:route[s.times.length]}}catch{}return null}
-$('continue').onclick=()=>{let data=savedProgress();if(!data)return;goal5=seed5=0;({level,entry,seed,times,order,base5=0}=data);practice=false;audio();if(!enteredFullscreen){enteredFullscreen=true;tryLandscape()}retry()};
+$('continue').onclick=()=>{let data=savedProgress();if(!data)return;choose53(data.level,false,()=>{goal5=seed5=0;({level,entry,seed,times,order,base5=0}=data);practice=false;audio();if(!enteredFullscreen){enteredFullscreen=true;tryLandscape()}retry()})};
 const site5='https://liuchang8948hy-a11y.github.io/christmas-run/',query5=new URLSearchParams(location.search)
 let best5={},notice5='',earned5=0,base5=0,goal5=0,seed5=0
 try{let d=JSON.parse(getStore('snow.best5'));if(d&&typeof d==='object')best5=d}catch{}
@@ -280,12 +297,12 @@ if(k!==807)throw Error('QR layout');return m
 }
 function pop(x,y,s){F.push({x,y,s,v:-1,u:0,n:58})}
 function award(n,x,y){if(n>0){coins+=n;earned5+=n};if(n<0||coins>=100){if(coins>=100)coins-=100;lives++;pop(x,y-35,'+1 LIFE');note(660,1550,.45)}note(940,1200,.12)}
-function hurt(fall=false){if(state!='run'||p.inv>0&&!fall)return;note(300,65,.4);if(--lives<=0){show('lost','再试一次',names[level]+' · '+fmt(elapsed),'重试本关',retry);return}p.inv=120;p.v=-5;if(fall){[p.x,p.y]=checkpoint;p.u=p.v=0;cam=Math.max(0,p.x-250)}}
+function hurt(fall=false){if(state!='run'||p.inv>0&&!fall)return;note(300,65,.4);if(--lives<=0){show('lost','再试一次',names[level]+' · '+fmt(elapsed),'重试本关',()=>choose53(level,practice,retry));return}p.inv=120;p.v=-5;if(fall){[p.x,p.y]=checkpoint;p.u=p.v=0;cam=Math.max(0,p.x-250)}}
 function burst(x,y,n){for(let i=0;i<n;i++)F.push({x,y,u:Math.random()*10-5,v:Math.random()*9-6,n:78,color:['#ffd24d','#ff5a76','#65ffe0','#fff'][i%4]})}
 function step(){
 if(state=='party'){
 age++;if(party==0&&age%22==1){burst(cam+viewW*(.15+Math.random()*.7),120+Math.random()*110,65);note(170,32,.35)}
-if(age>155){let total=times.reduce((a,b)=>a+b,0),done=practice||times.length===4;show('won',practice?'试玩成功！':done?'四关全部通关！':'第 '+times.length+' 关完成！','本关 '+clock5(Math.round(elapsed*100))+'　累计 '+clock5(total5())+notice5+(done?'':'<br>下一关 · '+names[order[times.length]]),done?'再玩一次':'下一关',practice?()=>{times=[];retry()}:done?start:()=>{base5=earned5;entry=[lives,coins];level=order[times.length];retry()})}}
+if(age>155){let total=times.reduce((a,b)=>a+b,0),done=practice||times.length===4;show('won',practice?'试玩成功！':done?'四关全部通关！':'第 '+times.length+' 关完成！','本关 '+clock5(Math.round(elapsed*100))+'　累计 '+clock5(total5())+notice5+(done?'':'<br>下一关 · '+names[order[times.length]]),done?'再玩一次':'下一关',practice?()=>choose53(level,true,()=>{times=[];retry()}):done?start:()=>choose53(order[times.length],false,()=>{base5=earned5;entry=[lives,coins];level=order[times.length];retry()}))}}
 if(state!='run'&&state!='party')return
 F=F.filter(f=>{f.x+=f.u;f.y+=f.v;if(!f.s)f.v+=.095;return --f.n>0})
 if(state!='run')return
@@ -354,13 +371,129 @@ function reef(h){g.save();g.translate(h.x+38,h.y?h.y+h.h:0);g.scale(1,h.y?1:-1)
 for(let j=-2;j<=2;j++){let x=j*14,y=-h.h+10+Math.abs(j)*9;for(let [c,w] of [['#952f60',14],['#ff715f',10],['#ffa27e',4]]){L(j*6,0,x,y*.62,c,w);L(x,y*.62,x-3,y,c,w);L(x,y*.65,x+8,y*.84,c,w*.75)}O(x-3,y,6,6,'#ffe1aa')}
 for(let j=-2;j<=2;j++){O(j*15,-8,12,16+j%2*5,'#9b568c');O(j*15,-18,8,5,'#f8afcf');O(j*15,-18,5,3,'#562e65')}X('⭐',0,-4,20);g.restore()}
 function face(ctx){ctx.fillStyle='#ffc391';ctx.fillRect(0,0,160,160);ctx.fillStyle='#2d2433';for(let x of [51,108])ctx.fillRect(x,65,10,17);ctx.fillRect(65,107,30,6)}face(a)
-function hero(){g.save();g.translate(p.x,p.y);let side=Math.abs(p.u)>.3||!p.on;if(side)g.scale(p.dir,1);if(p.inv>0&&T%10<5)g.globalAlpha=.45
-for(let s of [-1,1]){let x=s*(9+(side?5*Math.sin(t*.3):0));R(x-5,-18,11,17,'#15334c');R(x-6,-7,16,7,'#542f31')}
-R(-15,-37,30,25,'#c92740',8);R(-15,-22,30,5,'#50273e');R(-3,-23,7,7,'#ffdb75');R(-17,-39,34,8,'#199a75');if(side)A('#199a75',-12,-37,-37,-43,-29,-31,-12,-32)
-O(0,-51,23,22,'#fff');g.save();g.beginPath();g.ellipse(side?4:0,-51,side?17:20,20,0,0,7);g.clip();g.drawImage($('av'),side?-8:-20,-71,40,40);g.restore()
-if(side){O(-10,-51,8,15,'#603c34');O(20,-49,4,4,'#ffc391')}
-A('#dc3045',-20,-65,-13,-83,-28,-78,-10,-89,9,-83,20,-65);R(-22,-69,44,9,'#fff');O(-27,-78,6,6,'#fff')
-if(water){g.strokeStyle='#acffff';g.lineWidth=2;g.beginPath();g.arc(0,-51,30,0,7);g.stroke()}g.restore()}
+const suits=['圣诞老人装','麋鹿装','雪人装','熊猫装','宇航员装']
+let stage51=Number(getStore('snow.stage')??1),ride=Number(getStore('snow.ride')),draftStage=1,draftRide=0
+if(![0,1,2].includes(stage51))stage51=1
+if(![0,1,2,3].includes(ride))ride=0
+let suit=Number(getStore('snow.suit')),trying=0
+if(!Number.isInteger(suit)||!suits[suit])suit=0
+function defaultFace(){
+ a.fillStyle='#ffdbb0';a.fillRect(0,0,160,160)
+ for(let x of [48,112]){
+ a.fillStyle='#ff9988';a.beginPath();a.ellipse(x,102,19,10,0,0,7);a.fill()
+ a.fillStyle='#212e41';a.beginPath();a.ellipse(x,76,7,12,0,0,7);a.fill()}
+ a.strokeStyle='#9b4436';a.lineWidth=6;a.beginPath();a.arc(80,96,18,.25,Math.PI-.25);a.stroke()
+}
+defaultFace()
+function wardrobe(){
+ for(let j=0;j<3;j++){
+ let b=$('age'+j);b.setAttribute('aria-pressed',String(j===draftStage));b.onclick=()=>{draftStage=j;wardrobe()}}
+ for(let j=0;j<4;j++){
+ let b=$('gear'+j);b.setAttribute('aria-pressed',String(j===draftRide));b.onclick=()=>{draftRide=j;wardrobe()}}
+ let old=g,player=p,sea=water
+ try{water=false;p={x:45,y:103,on:true,u:0,inv:0}
+ suits.forEach((name,i)=>{
+ let card=$('suit'+i)
+ card.setAttribute('aria-pressed',i===trying?'true':'false')
+ g=$('look'+i).getContext('2d');g.setTransform(3,0,0,3,0,0);g.clearRect(0,0,90,110)
+ O(45,103,28,4,'#03182c66');hero(i,draftStage,draftRide)
+ card.onclick=()=>{trying=i;wardrobe()}
+ })
+ }finally{g=old;p=player;water=sea}
+ $('wear').textContent='确认并出发'
+}
+let pending53=null
+function choose53(id,trial,launch){
+ if(pending53||!['intro','lost','won'].includes(state))return
+ pending53={launch}
+ $('stageName').textContent=(trial?'单关试玩':'第 '+(route.indexOf(id)+1)+' 关')+' · '+names[id]
+ $('cover').setAttribute('aria-hidden','true')
+ draftStage=stage51;draftRide=ride;trying=suit;$('ward').hidden=false;wardrobe()}
+function cancel53(){pending53=null;$('ward').hidden=true;$('cover').setAttribute('aria-hidden','false')}
+$('wear').onclick=()=>{if(!pending53||edit.open)return;let launch=pending53.launch;stage51=draftStage;ride=draftRide;setStore('snow.stage',String(stage51));setStore('snow.ride',String(ride));suit=trying;setStore('snow.suit',String(suit));cancel53();launch()}
+$('cancelWear').onclick=cancel53
+function wheel51(x,y,r,ink,spin){
+ O(x,y,r,r,'#0c2137');O(x,y,r*.8,r*.8,'#c9e4ed');O(x,y,r*.65,r*.65,'#2e5169')
+ for(let j=0;j<4;j++){let a=spin+j*Math.PI/4,u=Math.cos(a)*r*.72,v=Math.sin(a)*r*.72;L(x-u,y-v,x+u,y+v,'#a9cbd7',1)}
+ O(x,y,r*.27,r*.27,ink)
+}
+function ride51(k,front,side,spin){
+ const ink='#132b45',mint='#48d9be',peach='#ff9471',rim='#e5f7ff'
+ if(k===1){
+ if(!front){
+ L(-21,-20,-31,-49,ink,4);L(-31,-49,-38,-49,peach,5)
+ O(-10,-34,22,24,'#b64049');O(-11,-34,18,21,'#ffdca8')
+ }else{
+ L(-17,-8,14,-27,ink,4);L(17,-8,-14,-27,ink,4)
+ wheel51(-18,-8,8,peach,spin);wheel51(18,-8,8,peach,spin)
+ R(-26,-33,52,17,'#be394d',8);R(-27,-36,54,13,peach,6);R(-28,-37,56,4,'#fff1ce',2)
+ O(0,-27,5,5,'#ffefba');O(0,-27,2,2,'#da524a')
+ }}
+ if(k===3){
+ if(!front){R(-24,-43,side?10:48,27,ink,5);L(-22,-27,-26,-46,rim,4);L(-26,-46,-32,-46,ink,5)}
+ else{
+ R(-21,-25,43,6,'#2289b4',3);L(13,-21,24,-7,rim,4);L(21,-6,30,-6,ink,4)
+ if(side){wheel51(-9,-16,16,mint,spin);wheel51(23,-6,6,mint,spin);L(-13,-30,10,-30,ink,4)}
+ else{for(let s of [-1,1]){R(s*21-4,-31,8,31,ink,4);R(s*21-2,-28,4,23,mint,2);R(s*10-8,-9,16,5,rim,2);R(s*19-5,-34,10,5,'#278fb9')}}}}
+}
+function hero(i=suit,stage=stage51,k=ride){
+ g.save();g.translate(p.x,p.y)
+ let side=Math.abs(p.u)>.3||!p.on
+ if(side)g.scale(p.dir,1)
+ if(p.inv>0&&T%10<5)g.globalAlpha=.45
+ let seated=k===1||k===3,spin=p.x/11
+ ride51(k,false,side,spin)
+ g.save()
+ if(seated){g.translate(0,k===1?-17:-9);g.scale(.86,.85)}
+ if(k===2)g.translate(0,stage===0?-5:-6)
+ if(stage===0){g.translate(0,seated?1:0);g.scale(.9,.84)}
+ if(stage===2)g.scale(1,.97)
+ const dark='#122538',white='#fffdf5',gold='#ffcd59',red='#de3545',brown='#b66838',blue='#2874ac'
+ const coat=[red,brown,'#e5faff',white,'#dbeaf8'][i],boot=['#552e29','#553426',blue,dark,'#526981'][i]
+ let stride=side&&!seated?6*Math.sin(t*.32):0
+ for(let s of [-1,1]){let x=seated&&side?13+s*4:s*(8+stride);R(x-5,-19,11,17,boot,5);R(x-6,-8,15,8,boot,4);if(i==4)R(x-5,-11,12,3,'#ff853d')
+ if(k===2){R(x-7,-7,17,7,'#fb7445',3);R(x-7,-2,18,3,'#ffe09a',1);for(let n of [-4,2,8])wheel51(x+n,3,3,'#ffe993',spin)}
+ }
+ if(i===4){R(-21,-39,40,26,'#58758f',6);R(-22,-34,6,15,'#ff863b')}
+ if(i===1||i===3)O(-16,-17,6,6,i===3?dark:white)
+ O(0,-23,17,14,coat);R(-15,-37,30,20,coat,7)
+ for(let s of [-1,1]){
+ let x=side?-stride*1.6:s*17
+ if(side&&s===1)continue
+ L(side?-9:s*12,-32,x,-21,i===3?dark:coat,9);O(x,-20,5,5,boot)}
+ if(i===0){R(-15,-23,30,5,dark);R(-4,-24,8,7,gold,1);R(-14,-15,28,5,white)}
+ if(i===1){O(2,-23,9,10,'#ffe0ab');for(let s of [-1,1]){L(12*s,-67,21*s,-91,'#713a22',5);L(18*s,-82,30*s,-88,'#713a22',5);L(16*s,-77,12*s,-88,'#713a22',4);O(23*s,-67,9,6,brown);O(24*s,-67,5,3,'#ffbd91')}}
+ if(i===2){for(let y of [-25,-17])O(2,y,2.6,2.6,dark)}
+ if(i===3){for(let s of [-1,1])O(19*s,-70,10,10,dark);R(-15,-34,30,8,dark)}
+ if(i===4){R(-8,-30,17,13,dark,2);R(-6,-28,13,4,'#62ecff',1);O(-4,-20,2,2,red);O(3,-20,2,2,gold)}
+ let scarf=['#169879',red,'#1988bf','#22a17b','#fc8539'][i]
+ if(side&&i!==4)A(scarf,-11,-36,-37,-44,-33,-35,-13,-30)
+ R(-18,-38,36,8,scarf)
+ O(0,-54,25,23,i===1?brown:white)
+ if(i===4){O(0,-54,23,21,'#183652');for(let s of [-1,1])R(s*25-3,-61,7,15,blue);L(-20,-64,-27,-83,dark,2);O(-27,-83,4,4,red)}
+ if(stage===0){O(1,-26,9,8,'#ffdf90');O(1,-26,3,3,'#f48363')}
+ let x=side?5:0
+ if(stage===0){g.save();g.translate(0,5);g.scale(1.07,1.08)}
+ g.save();g.beginPath();g.ellipse(x,-53,side?16:19,18,0,0,7);g.clip();g.drawImage($('av'),side?-8:-19,-72,38,38);g.restore()
+ if(stage===0)g.restore()
+ if(i===0){A(red,-21,-67,-13,-84,-28,-79,-10,-91,10,-84,21,-67);R(-23,-71,46,9,white);O(-27,-79,6,6,white)}
+ if(i===1){O(0,-73,6,5,red);O(-2,-75,2,1,white);O(0,-31,4,4,gold)}
+ if(i===2){R(-14,-91,28,21,dark,3);R(-14,-80,28,6,red);R(-23,-74,46,6,dark);O(13,-77,4,4,gold);R(-13,-34,7,17,scarf,2)}
+ if(i===3){for(let s of [-1,1]){O(s*9,-70,5,5,dark);O(s*9+1,-71,1.5,1.5,white)}O(0,-66,3,2,dark)}
+ if(i===4)L(-13,-66,-8,-69,'#ffffffab',3)
+ if(stage===0){
+ O(x,-42,7,5,'#29b6b6');O(x,-42,3.5,3.5,'#c8ffef');O(x,-42,1.6,1.6,'#28898e')
+ O(x-10,-48,3,1.8,'#ff988baa');O(x+10,-48,3,1.8,'#ff988baa')
+ }else if(stage===2){
+ for(let s of [-1,1]){
+ O(20*s,-56,4,9,'#cdd8df');L(x+s*5,-61,x+s*12,-62,'#fff',2.5)
+ g.beginPath();g.arc(x+8*s,-54,6.4,0,7);g.strokeStyle='#36404f';g.lineWidth=1.6;g.stroke()}
+ L(x-2,-54,x+2,-54,'#36404f',1.6)
+ O(x-4,-45,5,2.4,'#f4f9ff');O(x+4,-45,5,2.4,'#f4f9ff')
+ }
+ if(water){g.strokeStyle='#acffff';g.lineWidth=2;g.beginPath();g.arc(0,-51,30,0,7);g.stroke()}
+ g.restore();ride51(k,true,side,spin);g.restore()
+}
 function draw(){
 g.setTransform(screenCanvas.width/viewW,0,0,screenCanvas.height/540,0,0);bg();g.save();g.translate(-cam,0)
 for(let q of P)if(q.x+q.w>cam-80&&q.x<cam+viewW+80)island(q)
@@ -395,10 +528,10 @@ g.restore()}
 hero()
 for(let f of F)if(f.s){g.shadowColor='#123';g.shadowBlur=5;X(f.s,f.x,f.y,20,'#ffe57a');g.shadowBlur=0}else R(f.x,f.y,6,6,f.color)
 g.restore();if(state=='party'){R(viewW/2-170,200,340,76,'#122941dd',16);X(['烟花绽放！','礼炮齐鸣！','圣诞钟声！'][party],viewW/2,249,31,'#ffdd72')}
-$('gold').textContent='● '+coins+'/100';$('life').textContent='♥ '+lives;$('time').textContent='◷ '+fmt(elapsed);$('bar').value=p.x/end;$('record').textContent=(practice?'单关试玩':(goal5?'好友 '+clock5(goal5)+' · ':'')+(best5.all?'全程最佳 '+clock5(best5.all):'四关竞速 · V5.0'))}
+$('gold').textContent='● '+coins+'/100';$('life').textContent='♥ '+lives;$('time').textContent='◷ '+fmt(elapsed);$('bar').value=p.x/end;$('record').textContent=(practice?'单关试玩':(goal5?'好友 '+clock5(goal5)+' · ':'')+(best5.all?'全程最佳 '+clock5(best5.all):'四关竞速 · V5.3'))}
 init()
 let prev=performance.now(),acc=0
-resizeGame();$('continue').hidden=!!goal5||!savedProgress();let savedAvatar=getStore('christmas.avatar.v4');if(savedAvatar){let avatarImg=new Image;avatarImg.onload=()=>{a.drawImage(avatarImg,0,0,160,160);custom=true};avatarImg.src=savedAvatar}
+resizeGame();$('continue').hidden=!!goal5||!savedProgress();let savedAvatar=getStore('christmas.avatar.v4');if(savedAvatar){let avatarImg=new Image;avatarImg.onload=()=>{if(custom)return;a.drawImage(avatarImg,0,0,160,160);if(!$("ward").hidden)wardrobe()};avatarImg.src=savedAvatar}
 function frame(now){let dt=Math.max(0,Math.min(100,now-prev));prev=now;if(document.hidden){requestAnimationFrame(frame);return}if(state=='run')elapsed+=dt/1000;acc+=dt;while(acc>=1000/60){t++;step();acc-=1000/60}draw();requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
 </script></body></html>
